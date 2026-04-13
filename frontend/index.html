@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Expense Analyzer — Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Top navigation bar -->
+  <nav class="navbar">
+    <h1>💰 Daily Expense Analyzer</h1>
+    <a href="add-expense.html" class="btn-add">+ Add Expense</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- Summary cards: show today's and this month's totals -->
+    <section id="summary-cards" class="cards-grid">
+      <div class="card">
+        <span class="card-label">Today's Spending</span>
+        <p id="daily-total" class="card-value">Loading...</p>
+      </div>
+      <div class="card">
+        <span class="card-label">This Month</span>
+        <p id="monthly-total" class="card-value">Loading...</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Recurring Expenses</span>
+        <p id="recurring-count" class="card-value">Loading...</p>
+      </div>
+    </section>
+
+    <!-- Upcoming dues reminder section -->
+    <section id="upcoming-dues-section">
+      <h2 class="section-title">📅 Upcoming Dues</h2>
+      <ul id="dues-list" class="dues-list">
+        <li class="placeholder-text">Loading upcoming dues...</li>
+      </ul>
+    </section>
+
+    <!-- Full recent expenses list -->
+    <section id="expense-list-section">
+      <div class="section-header">
+        <h2 class="section-title">🧾 Recent Expenses</h2>
+
+        <!-- Category filter dropdown -->
+        <select id="category-filter" class="filter-select">
+          <option value="all">All Categories</option>
+          <option value="food">Food</option>
+          <option value="transport">Transport</option>
+          <option value="subscription">Subscription</option>
+          <option value="utilities">Utilities</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <!-- Expense rows injected here by dashboard.js -->
+      <ul id="expenses-ul" class="expense-list">
+        <li class="placeholder-text">Loading expenses...</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- api.js must load before dashboard.js since dashboard depends on it -->
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

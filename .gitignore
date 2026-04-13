@@ -1,0 +1,15 @@
+# Files and folders that should never be committed to Git
+
+# Node.js dependencies — install with: npm install
+node_modules/
+
+# Real environment variables — contains secrets, never commit this
+backend/.env
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
