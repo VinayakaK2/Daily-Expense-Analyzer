@@ -8,64 +8,95 @@
 </head>
 <body>
 
-  <!-- Top navigation bar -->
   <nav class="navbar">
     <h1>💰 Daily Expense Analyzer</h1>
-    <a href="add-expense.html" class="btn-add">+ Add Expense</a>
+    <div>
+      <a href="login.html" class="btn-back" style="margin-right: 15px;">Login</a>
+      <a href="add-expense.html" class="btn-add">+ Add Expense</a>
+    </div>
   </nav>
 
   <main class="container">
+    
+    <div class="alert-box">
+      <span>⚠️ <strong>Alert:</strong> You have exceeded your Food budget by ₹500 this week!</span>
+    </div>
 
-    <!-- Summary cards: show today's and this month's totals -->
     <section id="summary-cards" class="cards-grid">
       <div class="card">
         <span class="card-label">Today's Spending</span>
-        <p id="daily-total" class="card-value">Loading...</p>
+        <p class="card-value">₹ 450</p>
       </div>
       <div class="card">
         <span class="card-label">This Month</span>
-        <p id="monthly-total" class="card-value">Loading...</p>
+        <p class="card-value">₹ 12,400</p>
       </div>
       <div class="card">
-        <span class="card-label">Recurring Expenses</span>
-        <p id="recurring-count" class="card-value">Loading...</p>
+        <span class="card-label">Upcoming Dues</span>
+        <p class="card-value" style="color: var(--color-warning);">2 Pending</p>
       </div>
     </section>
 
-    <!-- Upcoming dues reminder section -->
-    <section id="upcoming-dues-section">
-      <h2 class="section-title">📅 Upcoming Dues</h2>
-      <ul id="dues-list" class="dues-list">
-        <li class="placeholder-text">Loading upcoming dues...</li>
-      </ul>
-    </section>
-
-    <!-- Full recent expenses list -->
     <section id="expense-list-section">
       <div class="section-header">
-        <h2 class="section-title">🧾 Recent Expenses</h2>
-
-        <!-- Category filter dropdown -->
+        <h2 class="section-title">🧾 Recent Transactions</h2>
         <select id="category-filter" class="filter-select">
           <option value="all">All Categories</option>
           <option value="food">Food</option>
-          <option value="transport">Transport</option>
           <option value="subscription">Subscription</option>
-          <option value="utilities">Utilities</option>
-          <option value="other">Other</option>
         </select>
       </div>
 
-      <!-- Expense rows injected here by dashboard.js -->
-      <ul id="expenses-ul" class="expense-list">
-        <li class="placeholder-text">Loading expenses...</li>
-      </ul>
+      <div class="scrollable-list">
+        <ul id="expenses-ul" class="expense-list">
+          <li class="expense-item">
+            <div class="expense-info">
+              <span class="expense-title">Netflix Subscription</span>
+              <span class="expense-category">📺 Subscription</span>
+            </div>
+            <div class="expense-meta">
+              <span class="expense-amount">₹ 499</span>
+              <span class="expense-date">Oct 24, 2023</span>
+              <button class="btn-delete">🗑️</button>
+            </div>
+          </li>
+          <li class="expense-item">
+            <div class="expense-info">
+              <span class="expense-title">Lunch at Cafe</span>
+              <span class="expense-category">🍔 Food</span>
+            </div>
+            <div class="expense-meta">
+              <span class="expense-amount">₹ 350</span>
+              <span class="expense-date">Oct 24, 2023</span>
+              <button class="btn-delete">🗑️</button>
+            </div>
+          </li>
+          <li class="expense-item">
+            <div class="expense-info">
+              <span class="expense-title">Uber to Office</span>
+              <span class="expense-category">🚌 Transport</span>
+            </div>
+            <div class="expense-meta">
+              <span class="expense-amount">₹ 150</span>
+              <span class="expense-date">Oct 23, 2023</span>
+              <button class="btn-delete">🗑️</button>
+            </div>
+          </li>
+           <li class="expense-item">
+            <div class="expense-info">
+              <span class="expense-title">Electricity Bill</span>
+              <span class="expense-category">💡 Utilities</span>
+            </div>
+            <div class="expense-meta">
+              <span class="expense-amount">₹ 1,200</span>
+              <span class="expense-date">Oct 22, 2023</span>
+              <button class="btn-delete">🗑️</button>
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
 
   </main>
-
-  <!-- api.js must load before dashboard.js since dashboard depends on it -->
-  <script src="js/api.js"></script>
-  <script src="js/dashboard.js"></script>
 </body>
 </html>
